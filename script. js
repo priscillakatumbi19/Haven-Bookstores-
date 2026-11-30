@@ -1,0 +1,41 @@
+Java script
+let total = 0;
+
+function addToCart(price) {
+    total += price;
+    document.getElementById("total").textContent = total;
+}
+
+// Search books by title
+document.getElementById("search").addEventListener("input", function() {
+    let search = this.value.toLowerCase();
+
+    document.querySelectorAll("table tr:not(:first-child)").forEach(row => {
+        row.style.display = row.cells[0].textContent.toLowerCase().includes(search)
+            ? "" : "none";
+    });
+});
+
+// Filter books by category
+document.getElementById("category").addEventListener("change", function() {
+    let category = this.value;
+
+    document.querySelectorAll("table tr:not(:first-child)").forEach(row => {
+        row.style.display = category === "all" || row.cells[1].textContent === category
+            ? "" : "none";
+    });
+});
+
+// Validate order form
+document.getElementById("orderForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    if (total === 0) {
+        alert("Please add a book to your cart first!");
+    } else {
+        alert("Order placed successfully! Total: KSh " + total);
+        this.reset();
+        total = 0;
+        document.getElementById("total").textContent = total;
+    }
+});
